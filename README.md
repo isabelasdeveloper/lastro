@@ -30,7 +30,7 @@ Na página da [versão mais recente](https://github.com/isabelasdeveloper/lastro
 | Ubuntu, Debian e derivados | `Lastro-<versão>-Linux.deb` | Dê dois cliques no arquivo ou rode `sudo apt install ./Lastro-<versão>-Linux.deb`. |
 | Outras distribuições Linux | `Lastro-<versão>-Linux.AppImage` | Torne o arquivo executável (`chmod +x`) e abra. |
 
-**Para atualizar:** quando sai uma versão nova, o app avisa, mostra o que mudou e se atualiza com um clique. Até a versão 0.6.0, baixe a versão nova aqui e instale por cima. Nos dois casos, os seus dados continuam onde estão.
+**Para atualizar:** quando sai uma versão nova, o app avisa e se atualiza com um clique (as notas de cada versão ficam aqui, em Releases). Até a versão 0.6.0, baixe a versão nova aqui e instale por cima. Nos dois casos, os seus dados continuam onde estão.
 
 ## Problemas e ideias
 
