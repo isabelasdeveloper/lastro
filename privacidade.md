@@ -58,7 +58,7 @@ Se o envio pelo app não estiver disponível, o formulário oferece abrir o seu 
 
 ## 6. Cópias de segurança
 
-As cópias de segurança que você baixa (no menu de configurações, em Backup) ficam onde você escolher guardar, sob a sua responsabilidade. O app também salva cópias automáticas na pasta de dados antes de atualizar a estrutura dos dados ou de restaurar uma cópia.
+As cópias de segurança que você baixa (no menu de configurações, em Backup) ficam onde você escolher guardar, sob a sua responsabilidade. O app também salva cópias automáticas na pasta de dados antes de instalar uma versão nova, de atualizar a estrutura dos dados ou de restaurar uma cópia.
 
 ## 7. Seus direitos
 
