@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lastro: o seu mês planejado antes de começar</title>
+    <meta name="description" content="Organizador financeiro pessoal e gratuito para Windows e Linux. Lance o que vai pagar, marque o que já pagou, feche o mês e planeje o próximo. Sem conta e sem nuvem." />
+    <meta name="theme-color" content="#eceee9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lastro: o seu mês planejado antes de começar" />
+    <meta property="og:description" content="Organizador financeiro pessoal e gratuito para Windows e Linux. Sem conta e sem nuvem." />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preload" href="./img/hero-ceu-1600.webp" as="image" type="image/webp" media="(min-width: 761px) and (max-width: 1600px)" />
+    <!-- Sem HTML cru enquanto o CSS chega (no dev ele entra pelo JS): o corpo só aparece com .com-estilo
+         (src/estilo.js), e as transições só ligam com .assentou. Se algo falhar, aparece em 6 s; sem JS, na hora. -->
+    <style>html{background:#eceee9}html:not(.com-estilo) body{opacity:0;animation:0s 6s forwards mostra}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}@keyframes mostra{to{opacity:1}}</style>
+    <noscript><style>html:not(.com-estilo) body{opacity:1;animation:none}.entra,.foto-card,.widget,[data-hero-entra],.hero__app .app,.hero__prova{opacity:1!important;transform:none!important}.linha>span{transform:none!important}</style></noscript>
+    <script type="module" crossorigin src="./assets/index-B9EUNZ1t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWBCloPb.css">
+  </head>
+  <body>
+    <!-- ícones próprios (traço 1,6 px, cantos redondos), usados com <svg class="ico"><use href="#i-..."/></svg>.
+     #simbolo é o símbolo do Lastro (os três degraus); #escrita é a palavra "lastro" do logo. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="simbolo" viewBox="0 0 210 210">
+      <path d="M47.85 0L107.85 0L62.85 180L2.85 180Z" />
+      <path d="M87.15 150L207.15 150L192.15 210L72.15 210Z" />
+      <path class="degrau" d="M106.35 73.2L166.35 73.2L151.35 133.2L91.35 133.2Z" />
+    </symbol>
+    <symbol id="escrita" viewBox="0 -730 2410 750">
+      <path d="M61 0V-720H171V0ZM464.0 10Q399.0 10 346.5 -23.0Q294.0 -56 263.5 -112.5Q233.0 -169 233.0 -239Q233.0 -310 263.5 -366.5Q294.0 -423 346.5 -456.5Q399.0 -490 464.0 -490Q519.0 -490 561.5 -466.5Q604.0 -443 629.0 -402.0Q654.0 -361 654.0 -309V-171Q654.0 -119 629.5 -78.0Q605.0 -37 562.0 -13.5Q519.0 10 464.0 10ZM482.0 -94Q543.0 -94 580.5 -135.0Q618.0 -176 618.0 -240Q618.0 -283 601.0 -316.0Q584.0 -349 553.5 -367.5Q523.0 -386 482.0 -386Q442.0 -386 411.5 -367.5Q381.0 -349 363.5 -316.0Q346.0 -283 346.0 -240Q346.0 -197 363.5 -164.0Q381.0 -131 411.5 -112.5Q442.0 -94 482.0 -94ZM611.0 0V-129L630.0 -246L611.0 -362V-480H721.0V0ZM970.0 10Q930.0 10 893.0 -0.5Q856.0 -11 825.0 -30.5Q794.0 -50 771.0 -78L841.0 -148Q866.0 -119 898.5 -104.5Q931.0 -90 972.0 -90Q1009.0 -90 1028.0 -101.0Q1047.0 -112 1047.0 -133Q1047.0 -155 1029.0 -167.0Q1011.0 -179 982.5 -187.5Q954.0 -196 922.5 -205.0Q891.0 -214 862.5 -229.5Q834.0 -245 816.0 -272.0Q798.0 -299 798.0 -342Q798.0 -388 819.5 -421.0Q841.0 -454 880.5 -472.0Q920.0 -490 975.0 -490Q1033.0 -490 1077.5 -469.5Q1122.0 -449 1152.0 -408L1082.0 -338Q1061.0 -364 1034.0 -377.0Q1007.0 -390 972.0 -390Q939.0 -390 921.0 -380.0Q903.0 -370 903.0 -351Q903.0 -331 921.0 -320.0Q939.0 -309 967.5 -301.0Q996.0 -293 1027.5 -283.5Q1059.0 -274 1087.5 -257.5Q1116.0 -241 1134.0 -213.5Q1152.0 -186 1152.0 -142Q1152.0 -72 1103.0 -31.0Q1054.0 10 970.0 10ZM1286.0 0V-680H1396.0V0ZM1171.0 -380V-480H1511.0V-380ZM1561.0 0V-480H1671.0V0ZM1671.0 -267 1633.0 -286Q1633.0 -377 1673.5 -433.5Q1714.0 -490 1796.0 -490Q1832.0 -490 1861.0 -477.0Q1890.0 -464 1915.0 -435L1843.0 -361Q1830.0 -375 1814.0 -381.0Q1798.0 -387 1777.0 -387Q1731.0 -387 1701.0 -358.0Q1671.0 -329 1671.0 -267ZM2144.0 10Q2074.0 10 2017.0 -23.5Q1960.0 -57 1926.5 -114.0Q1893.0 -171 1893.0 -241Q1893.0 -311 1926.5 -367.0Q1960.0 -423 2017.0 -456.5Q2074.0 -490 2144.0 -490Q2215.0 -490 2272.0 -457.0Q2329.0 -424 2362.5 -367.5Q2396.0 -311 2396.0 -241Q2396.0 -171 2362.5 -114.0Q2329.0 -57 2272.0 -23.5Q2215.0 10 2144.0 10ZM2144.0 -96Q2185.0 -96 2216.5 -114.5Q2248.0 -133 2265.5 -166.0Q2283.0 -199 2283.0 -241Q2283.0 -283 2265.0 -315.0Q2247.0 -347 2216.0 -365.5Q2185.0 -384 2144.0 -384Q2104.0 -384 2072.5 -365.5Q2041.0 -347 2023.5 -315.0Q2006.0 -283 2006.0 -241Q2006.0 -199 2023.5 -166.0Q2041.0 -133 2072.5 -114.5Q2104.0 -96 2144.0 -96Z" />
+    </symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4.5v11M7 11l5 5 5-5M5 19.5h14" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" /></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+    <symbol id="i-esq" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></symbol>
+    <symbol id="i-abre" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" /></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></symbol>
+    <symbol id="i-exportar" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 8.5 12 4l4.5 4.5" /><path d="M5 13.5v4.2c0 1 .8 1.8 1.8 1.8h10.4c1 0 1.8-.8 1.8-1.8v-4.2" /></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></symbol>
+    <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3.8v2.1M12 18.1v2.1M20.2 12h-2.1M5.9 12H3.8M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5M17.8 17.8l-1.5-1.5M7.7 7.7 6.2 6.2" /></symbol>
+    <symbol id="i-nota" viewBox="0 0 24 24"><path d="M6.5 3.8h11v16.4h-11z" /><path d="M9.2 8.5h5.6M9.2 11.8h5.6M9.2 15.1h3.2" /></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" /><path d="M5 19.5c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5" /></symbol>
+    <symbol id="i-cofre" viewBox="0 0 24 24"><path d="M5 11.5c0-3.3 3.1-5.5 7-5.5 3 0 5.4 1.2 6.5 3.2l1.8-.4-.4 2.6c.4.6.6 1.3.6 2 0 2-1.4 3.7-3.5 4.6v2h-2.5v-1.4c-.8.1-1.6.2-2.5.2s-1.7-.1-2.5-.2V20H7v-2C5.8 16.9 5 15.3 5 13.5" /><path d="M10 6.3V4.5h4" /><circle cx="15.5" cy="11" r=".6" /></symbol>
+    <symbol id="i-disco" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6" /><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6" /><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" /></symbol>
+    <symbol id="i-elo" viewBox="0 0 24 24"><path d="M10.2 13.8a3.4 3.4 0 0 0 4.8 0l3-3a3.4 3.4 0 0 0-4.8-4.8l-1 1" /><path d="M13.8 10.2a3.4 3.4 0 0 0-4.8 0l-3 3a3.4 3.4 0 0 0 4.8 4.8l1-1" /></symbol>
+    <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" /><path d="M19 4.5V9h-4.5" /></symbol>
+    <symbol id="i-parcela" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5" /><path d="M3.5 10h17M7 14.5h3" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 8.5h15M4.5 15.5h15" /></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 6.2 10.5 5.3v6.2H4zM12 5.1 20 4v7.5h-8zM4 13h6.5v6.2L4 18.3zM12 13h8v7.5l-8-1.1z" /></symbol>
+    <symbol id="i-pacote" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9z" /><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9" /><path d="m8.2 5.5 7.5 4" /></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M9 12.5 11 14.5l4-5" /></symbol>
+  </defs>
+</svg>
+
+    <a class="pular" href="#baixar">Pular para o download</a>
+
+<header class="nav" data-nav>
+  <a class="nav__marca" href="#topo" aria-label="Lastro, início">
+    <svg class="nav__simbolo" aria-hidden="true"><use href="#simbolo" /></svg>
+    <svg class="nav__escrita" aria-hidden="true"><use href="#escrita" /></svg>
+  </a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#dados">Seus dados</a>
+    <a href="#baixar">Download</a>
+  </nav>
+  <div class="nav__acoes">
+    <a class="botao botao--claro botao--pequeno nav__secundario" href="https://www.instagram.com/mylastroapp" rel="noopener">Instagram</a>
+    <a class="botao botao--pequeno" href="#baixar">
+      Baixar grátis
+      <span class="botao__seta" aria-hidden="true"><svg class="ico"><use href="#i-baixar" /></svg><svg class="ico"><use href="#i-baixar" /></svg></span>
+    </a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="folha" aria-label="Abrir o menu" data-menu-abre>
+      <svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg>
+    </button>
+  </div>
+</header>
+
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-label="Menu" hidden data-folha>
+  <div class="folha__topo">
+    <svg class="nav__simbolo" aria-hidden="true"><use href="#simbolo" /></svg>
+    <button class="nav__menu" type="button" aria-label="Fechar o menu" data-menu-fecha>
+      <svg class="ico" aria-hidden="true"><use href="#i-fechar" /></svg>
+    </button>
+  </div>
+  <nav class="folha__links" aria-label="Seções">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#dados">Seus dados</a>
+    <a href="#baixar">Download</a>
+  </nav>
+  <div class="folha__pe">
+    <a class="botao botao--claro" href="https://www.instagram.com/mylastroapp" rel="noopener">Instagram</a>
+    <a class="botao" href="#baixar">Baixar grátis</a>
+  </div>
+</div>
+
+
+    <div class="sombra" aria-hidden="true" data-sombra>
+      <img src="./img/sombra-folhas.webp" alt="" width="1500" height="1040" decoding="async" loading="lazy" />
+    </div>
+
+    <main>
+      <!-- Hero: de borda a borda, mais alto que a tela. Camadas, de trás para a frente: céu (com o vale), as colinas
+     (recorte com alfa), o painel (HTML) e a faixa dos sistemas. motion/hero.js mede e posiciona a paisagem
+     para a crista passar logo acima da borda de baixo do painel, que fica na frente dos morros. -->
+<section class="hero" id="topo" data-hero>
+  <div class="hero__card" data-hero-card>
+    <picture class="hero__camada hero__ceu" data-camada="ceu">
+      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="./img/hero-ceu-celular.webp" />
+      <img src="./img/hero-ceu.webp" srcset="./img/hero-ceu-1600.webp 1600w, ./img/hero-ceu.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+    </picture>
+
+    <div class="hero__texto">
+      <a class="chip" href="#dados" data-hero-entra>
+        <span class="chip__novo">Novo</span>
+        <span class="chip__txt">Atualiza sozinho<span class="so-largo">, com cópia dos dados</span></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-dir" /></svg>
+      </a>
+      <h1 class="hero__titulo linhas" data-hero-entra>
+        <span class="linha"><span>O seu mês planejado</span></span>
+        <span class="linha"><span>antes de começar.</span></span>
+      </h1>
+      <p class="hero__sub" data-hero-entra>
+        Organizador financeiro pessoal e gratuito<br class="so-largo" />
+        para Windows e Linux. Sem conta e sem nuvem.
+      </p>
+      <div class="hero__acoes" data-hero-entra>
+        <a class="botao" href="#baixar" data-baixar-principal>
+          <span data-baixar-rotulo>Baixar grátis</span>
+          <span class="botao__seta" aria-hidden="true"><svg class="ico"><use href="#i-baixar" /></svg><svg class="ico"><use href="#i-baixar" /></svg></span>
+        </a>
+        <a class="botao botao--claro" href="#como-funciona">
+          Como funciona
+          <span class="botao__seta botao__seta--lado" aria-hidden="true"><svg class="ico"><use href="#i-seta" /></svg><svg class="ico"><use href="#i-seta" /></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__app" data-hero-app>
+      <!-- A Dashboard do Lastro em HTML de verdade (dados de exemplo de janeiro).
+     O HTML traz o estado final; motion/painel.js volta ao de antes e anima o salário que entra e o aluguel que vira pago.
+     Os números fecham: Restante = Entradas − Despesas − Reservas (6.500 − 5.070 − 900 = 530). -->
+<div class="app" data-app>
+  <header class="app__topo">
+    <span class="app__logo" aria-hidden="true">
+      <svg class="app__simbolo"><use href="#simbolo" /></svg>
+      <svg class="app__escrita"><use href="#escrita" /></svg>
+    </span>
+    <nav class="app__nav" aria-label="Seções do app (exemplo)">
+      <span class="is-ativo">Dashboard</span><span>Carteira</span><span>Lançamentos</span><span>Objetivos</span><span>Relatórios</span>
+    </nav>
+    <span class="app__direita">
+      <span class="app__circulo" aria-hidden="true"><svg class="ico"><use href="#i-engrenagem" /></svg></span>
+      <span class="app__circulo" aria-hidden="true"><svg class="ico"><use href="#i-nota" /></svg></span>
+      <span class="app__perfil" aria-hidden="true"><i>A</i>Ana<svg class="ico"><use href="#i-abre" /></svg></span>
+    </span>
+  </header>
+
+  <div class="app__corpo">
+    <div class="app__titulo">
+      <div>
+        <h2>Dashboard</h2>
+        <p>Bom dia, Ana 👋</p>
+      </div>
+      <div class="app__acoes" aria-hidden="true">
+        <span class="app__pilula"><svg class="ico"><use href="#i-calendario" /></svg>Janeiro 2027<svg class="ico"><use href="#i-abre" /></svg></span>
+        <span class="app__pilula app__pilula--larga"><svg class="ico"><use href="#i-exportar" /></svg>Exportar</span>
+        <span class="app__pilula app__pilula--pinho app__pilula--larga"><svg class="ico"><use href="#i-mais" /></svg>Fazer lançamentos</span>
+        <span class="app__pilula app__pilula--larga"><svg class="ico"><use href="#i-cadeado" /></svg>Fechar o mês</span>
+      </div>
+    </div>
+
+    <div class="app__metricas">
+      <div class="metrica metrica--restante">
+        <span class="metrica__rot">Restante <svg class="ico" aria-hidden="true"><use href="#i-olho" /></svg></span>
+        <b class="metrica__val num" data-valor="restante" data-de="-5970" data-para="530">R$ 530<small>,00</small></b>
+      </div>
+      <div class="metrica">
+        <span class="metrica__rot">Entradas</span>
+        <b class="metrica__val num" data-valor="entradas" data-de="0" data-para="6500">R$ 6.500<small>,00</small></b>
+      </div>
+      <div class="metrica">
+        <span class="metrica__rot">Despesas</span>
+        <b class="metrica__val num" data-valor="despesas">R$ 5.070<small>,00</small></b>
+      </div>
+    </div>
+
+    <div class="app__grade">
+      <section class="tabela" aria-label="Gastos fixos (exemplo)">
+        <div class="tabela__topo">
+          <h3>Gastos fixos</h3>
+          <span class="tabela__mais" aria-hidden="true"><svg class="ico"><use href="#i-mais" /></svg></span>
+        </div>
+        <div class="tabela__cab"><span>Descrição</span><span>Vence</span><span>Valor</span><span>Situação</span></div>
+        <div class="tabela__linha" data-conta="aluguel">
+          <span>Aluguel</span><span class="num">05/01</span><span class="num">R$ 1.800,00</span>
+          <span><i class="selo selo--pago" data-selo><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Pago</i></span>
+        </div>
+        <div class="tabela__linha" data-conta="condominio">
+          <span>Condomínio</span><span class="num">10/01</span><span class="num">R$ 450,00</span>
+          <span><i class="selo selo--pendente" data-selo>Pendente</i></span>
+        </div>
+        <div class="tabela__linha">
+          <span>Internet</span><span class="num">15/01</span><span class="num">R$ 120,00</span>
+          <span><i class="selo selo--pendente">Pendente</i></span>
+        </div>
+        <div class="tabela__linha">
+          <span>Energia</span><span class="num">20/01</span><span class="num">R$ 210,00</span>
+          <span><i class="selo selo--pendente">Pendente</i></span>
+        </div>
+        <div class="tabela__pe"><span>Total</span><span class="num">R$ 2.580,00</span></div>
+      </section>
+
+      <section class="tabela tabela--reservas" aria-label="Reservas do mês (exemplo)">
+        <div class="tabela__topo">
+          <h3>Reservas do mês</h3>
+          <span class="tabela__mais" aria-hidden="true"><svg class="ico"><use href="#i-mais" /></svg></span>
+        </div>
+        <div class="reserva" data-reserva="viagem">
+          <span class="reserva__ico reserva__ico--lima" aria-hidden="true"><svg class="ico"><use href="#i-cofre" /></svg></span>
+          <span class="reserva__nome">Viagem<small>Caixinha</small></span>
+          <span class="num">R$ 500,00</span>
+          <i class="selo selo--pendente" data-selo>Pendente</i>
+        </div>
+        <div class="reserva">
+          <span class="reserva__ico" aria-hidden="true"><svg class="ico"><use href="#i-cofre" /></svg></span>
+          <span class="reserva__nome">Emergência<small>Caixinha</small></span>
+          <span class="num">R$ 400,00</span>
+          <i class="selo selo--pendente">Pendente</i>
+        </div>
+        <div class="pagas">
+          <span>Contas pagas</span>
+          <b class="num"><span data-pagas>1</span> de 9</b>
+          <i class="pagas__barra" aria-hidden="true"><i data-pagas-barra style="--p: 0.111"></i></i>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="app__aviso" role="status" aria-live="polite" data-aviso>
+    <span class="app__aviso-ico" aria-hidden="true"><svg class="ico"><use href="#i-check" /></svg></span>
+    <span><b>Salário lançado</b><small>Entrada de janeiro · agora</small></span>
+    <b class="num app__aviso-val">+ R$ 6.500,00</b>
+  </div>
+</div>
+
+    </div>
+
+    <picture class="hero__camada hero__colinas" data-camada="colinas">
+      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="./img/hero-colinas-celular.webp" />
+      <img src="./img/hero-colinas.webp" srcset="./img/hero-colinas-1600.webp 1600w, ./img/hero-colinas.webp 2400w" sizes="100vw" alt="" decoding="async" />
+    </picture>
+
+    <div class="hero__prova" data-prova>
+      <p>Grátis para</p>
+      <ul>
+        <li>Windows 10</li>
+        <li>Windows 11</li>
+        <li>Ubuntu</li>
+        <li>Debian</li>
+        <li>Linux AppImage</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Manhã: um respiro no papel. A sombra de folhas (camada fixa no index.html, atrás do conteúdo) acende aqui
+     e no respiro de "Seus dados" (motion/sombra.js). -->
+<section class="manha" data-respiro>
+  <h2 class="manha__titulo linhas entra-linhas">
+    <span class="linha"><span>Abra o Lastro no dia do salário.</span></span>
+    <span class="linha"><span>Saiba para onde vai <em>cada real.</em></span></span>
+  </h2>
+</section>
+
+      <!-- Recursos: três fotos altas, cada uma com um pedaço do app em vidro que se mexe quando o card aparece
+     (motion/widgets.js). Os números são de exemplo e fecham entre si. -->
+<section class="recursos" id="recursos" aria-labelledby="recursos-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo entra">Recursos</p>
+    <h2 class="secao-titulo linhas entra-linhas" id="recursos-titulo">
+      <span class="linha"><span>Planejamento,</span></span>
+      <span class="linha"><span><em>não rastreamento.</em></span></span>
+    </h2>
+    <p class="secao-lead entra" style="--atraso: 0.12s">
+      A maioria dos apps de finanças pede que você anote cada cafezinho. O Lastro inverte a lógica: em vez de anotar o
+      passado, você planeja o mês que está começando.
+    </p>
+  </header>
+
+  <div class="recursos__grade">
+    <article class="foto-card" data-cartao="fixos">
+      <img class="foto-card__img" src="./img/receber.webp" alt="" width="1000" height="1389" loading="lazy" decoding="async" />
+      <div class="foto-card__texto">
+        <h3>Fixos, variáveis e reservas.</h3>
+        <p>As contas fixas se repetem sozinhas, e cada uma mostra se está pendente, paga ou vencida.</p>
+      </div>
+      <div class="vidro widget" aria-hidden="true">
+        <div class="widget__topo"><b>Gastos fixos</b><span class="num">Janeiro</span></div>
+        <div class="widget__linha"><span>Aluguel</span><i class="selo selo--pago"><svg class="ico"><use href="#i-check" /></svg>Pago</i></div>
+        <div class="widget__linha"><span>Condomínio</span><i class="selo selo--pendente" data-vira-pago>Pendente</i></div>
+        <div class="widget__linha"><span>Internet</span><i class="selo selo--pendente" data-vira-pago>Pendente</i></div>
+        <div class="widget__pe">
+          <span>Contas pagas</span><b class="num"><span data-conta-pagas>1</span> de 3</b>
+          <i class="widget__barra"><i data-barra-pagas style="--p: 0.333"></i></i>
+        </div>
+      </div>
+    </article>
+
+    <article class="foto-card" data-cartao="caixinha" style="--atraso: 0.08s">
+      <img class="foto-card__img" src="./img/pagar.webp" alt="" width="1000" height="1389" loading="lazy" decoding="async" />
+      <div class="foto-card__texto">
+        <h3>Reservas que viram caixinha.</h3>
+        <p>Marcou a reserva como paga? O dinheiro vai direto para a caixinha, e a meta avança junto.</p>
+      </div>
+      <div class="vidro widget" aria-hidden="true">
+        <div class="widget__caixinha">
+          <span class="widget__ico"><svg class="ico"><use href="#i-cofre" /></svg></span>
+          <span><b>Viagem</b><small>Meta R$ 5.000,00</small></span>
+          <b class="num widget__grande" data-caixinha data-de="3000" data-para="3500">R$ 3.500</b>
+        </div>
+        <i class="widget__barra widget__barra--grossa"><i data-barra-caixinha style="--p: 0.7"></i></i>
+        <div class="widget__entra" data-entra-reserva>
+          <svg class="ico"><use href="#i-check" /></svg>
+          <span>Reserva de janeiro guardada</span><b class="num">+ R$ 500</b>
+        </div>
+      </div>
+    </article>
+
+    <article class="foto-card" data-cartao="parcelas" style="--atraso: 0.16s">
+      <img class="foto-card__img" src="./img/prever.webp" alt="" width="1000" height="1389" loading="lazy" decoding="async" />
+      <div class="foto-card__texto">
+        <h3>Parcelas que aparecem sozinhas.</h3>
+        <p>Lance a compra uma vez. Cada parcela cai no mês dela até a última, e você vê o futuro antes de ele chegar.</p>
+      </div>
+      <div class="vidro widget" aria-hidden="true">
+        <div class="widget__topo"><b>Notebook</b><span class="num">10 × R$ 320,00</span></div>
+        <ol class="widget__parcelas">
+          <li data-parcela><span>Fevereiro</span><span class="num">4 de 10</span></li>
+          <li data-parcela><span>Março</span><span class="num">5 de 10</span></li>
+          <li data-parcela><span>Abril</span><span class="num">6 de 10</span></li>
+          <li data-parcela><span>Maio</span><span class="num">7 de 10</span></li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>
+
+      <!-- Como funciona: quatro passos de verdade, com as ilustrações do Lastro. -->
+<section class="como" id="como-funciona" aria-labelledby="como-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo entra">Como funciona</p>
+    <h2 class="secao-titulo linhas entra-linhas" id="como-titulo">
+      <span class="linha"><span>Quatro passos,</span></span>
+      <span class="linha"><span><em>um mês inteiro.</em></span></span>
+    </h2>
+  </header>
+
+  <ol class="passos">
+    <li class="passo entra">
+      <img src="./ilustracoes/tudo-no-computador.svg" alt="" width="780" height="540" loading="lazy" />
+      <span class="passo__n num">01</span>
+      <h3>Baixe e abra.</h3>
+      <p>Instale no Windows ou no Linux. Sem criar conta, sem login e sem ligar o app ao seu banco.</p>
+    </li>
+    <li class="passo entra" style="--atraso: 0.08s">
+      <img src="./ilustracoes/mes-planejado.svg" alt="" width="780" height="540" loading="lazy" />
+      <span class="passo__n num">02</span>
+      <h3>O salário caiu? Monte o mês.</h3>
+      <p>Lance o que entra e o que vai sair: contas fixas, gastos variáveis e reservas para as caixinhas.</p>
+    </li>
+    <li class="passo entra" style="--atraso: 0.16s">
+      <img src="./ilustracoes/fixos-variaveis-reservas.svg" alt="" width="780" height="540" loading="lazy" />
+      <span class="passo__n num">03</span>
+      <h3>Marque o que já pagou.</h3>
+      <p>Cada conta com a sua situação, e o Restante mostra na hora quanto sobra para gastar sem culpa.</p>
+    </li>
+    <li class="passo entra" style="--atraso: 0.24s">
+      <img src="./ilustracoes/feche-o-mes.svg" alt="" width="780" height="540" loading="lazy" />
+      <span class="passo__n num">04</span>
+      <h3>Feche o mês.</h3>
+      <p>Com tudo resolvido, o mês vira histórico com relatório em PDF. O próximo já chega com os fixos e as parcelas no lugar.</p>
+    </li>
+  </ol>
+</section>
+
+      <!-- Seus dados: card largo que abre como uma janela conforme a rolagem (motion/janela.js) e um widget de cópia
+     de segurança que atravessa a borda de baixo. Depois, o respiro "nada sai do seu computador". -->
+<section class="dados" id="dados" aria-labelledby="dados-titulo">
+  <div class="janela" data-janela>
+    <div class="janela__moldura">
+      <picture>
+        <source media="(max-width: 760px)" srcset="./img/banco-celular.webp" />
+        <img class="janela__img" src="./img/banco.webp" alt="" width="2400" height="1171" loading="lazy" decoding="async" />
+      </picture>
+      <div class="janela__texto">
+        <p class="sobretitulo sobretitulo--claro">Seus dados</p>
+        <h2 class="secao-titulo linhas entra-linhas" id="dados-titulo">
+          <span class="linha"><span>Tudo no seu computador.</span></span>
+          <span class="linha"><span>Nada na nuvem.</span></span>
+        </h2>
+        <ul class="janela__lista entra">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-usuario" /></svg>Sem conta e sem login</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-elo" /></svg>Sem conexão com o seu banco</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-disco" /></svg>Uma cópia antes de cada atualização</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vidro copia" aria-hidden="true" data-copia>
+      <span class="copia__ico"><svg class="ico"><use href="#i-atualizar" /></svg></span>
+      <span class="copia__txt">
+        <b data-copia-titulo>Cópia de segurança salva</b>
+        <small>Antes de atualizar para a versão 1.0.0</small>
+      </span>
+      <span class="copia__barra"><i data-copia-barra></i></span>
+      <span class="selo selo--pago copia__selo"><svg class="ico"><use href="#i-check" /></svg>Pronto</span>
+    </div>
+  </div>
+
+  <div class="seguro" data-respiro>
+    <h2 class="seguro__titulo linhas entra-linhas">
+      <span class="linha"><span>Simples de propósito.</span></span>
+      <span class="linha"><span><em>Seu, de verdade.</em></span></span>
+    </h2>
+    <p class="secao-lead entra" style="--atraso: 0.12s">
+      Sem gráficos, sem inteligência artificial e sem painéis cheios de números. As suas finanças não saem da sua
+      máquina, e você salva a sua cópia quando quiser.
+    </p>
+  </div>
+</section>
+
+    </main>
+
+    <!-- Fecho: a foto do vale ao pôr do sol, a área de download (um cartão por sistema, links diretos para os
+     arquivos da versão publicada) e, por baixo, o rodapé de vidro fosco com "lastro" gigante. -->
+<section class="fecho" id="baixar" aria-labelledby="baixar-titulo">
+  <picture class="fecho__foto">
+    <source media="(max-width: 760px)" srcset="./img/fecho-celular.webp" />
+    <img src="./img/fecho.webp" alt="" width="2400" height="1714" loading="lazy" decoding="async" />
+  </picture>
+
+  <div class="fecho__conteudo">
+    <header class="fecho__cabeca">
+      <p class="sobretitulo sobretitulo--claro entra">Download · versão 1.0.0</p>
+      <h2 class="fecho__titulo linhas entra-linhas" id="baixar-titulo">
+        <span class="linha"><span>Comece o próximo mês</span></span>
+        <span class="linha"><span>já planejado.</span></span>
+      </h2>
+      <p class="fecho__lead entra" style="--atraso: 0.12s">
+        Grátis. Quando sai uma versão nova, o app avisa, guarda uma cópia dos seus dados e se atualiza com um clique.
+      </p>
+    </header>
+
+    <ul class="sistemas">
+      <li class="sistema vidro entra" data-sistema="windows">
+        <span class="sistema__ico" aria-hidden="true"><svg class="ico"><use href="#i-windows" /></svg></span>
+        <h3>Windows</h3>
+        <p class="sistema__req">Windows 10 ou 11 · instalador .exe</p>
+        <a class="botao" href="https://github.com/isabelasdeveloper/lastro/releases/download/v1.0.0/Lastro-1.0.0-Windows.exe" download>
+          Baixar para Windows
+          <span class="botao__seta" aria-hidden="true"><svg class="ico"><use href="#i-baixar" /></svg><svg class="ico"><use href="#i-baixar" /></svg></span>
+        </a>
+        <p class="sistema__dica">
+          Se aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e em
+          <strong>Executar assim mesmo</strong>. O aviso aparece porque o app ainda não tem assinatura digital paga.
+        </p>
+      </li>
+      <li class="sistema vidro entra" data-sistema="linux" style="--atraso: 0.08s">
+        <span class="sistema__ico" aria-hidden="true"><svg class="ico"><use href="#i-pacote" /></svg></span>
+        <h3>Ubuntu e Debian</h3>
+        <p class="sistema__req">Pacote .deb</p>
+        <a class="botao" href="https://github.com/isabelasdeveloper/lastro/releases/download/v1.0.0/Lastro-1.0.0-Linux.deb" download>
+          Baixar o .deb
+          <span class="botao__seta" aria-hidden="true"><svg class="ico"><use href="#i-baixar" /></svg><svg class="ico"><use href="#i-baixar" /></svg></span>
+        </a>
+        <p class="sistema__dica">Dê dois cliques no arquivo, ou rode <code>sudo apt install ./Lastro-1.0.0-Linux.deb</code>.</p>
+      </li>
+      <li class="sistema vidro entra" data-sistema="appimage" style="--atraso: 0.16s">
+        <span class="sistema__ico" aria-hidden="true"><svg class="ico"><use href="#i-app" /></svg></span>
+        <h3>Outras distribuições Linux</h3>
+        <p class="sistema__req">AppImage</p>
+        <a class="botao" href="https://github.com/isabelasdeveloper/lastro/releases/download/v1.0.0/Lastro-1.0.0-Linux.AppImage" download>
+          Baixar o AppImage
+          <span class="botao__seta" aria-hidden="true"><svg class="ico"><use href="#i-baixar" /></svg><svg class="ico"><use href="#i-baixar" /></svg></span>
+        </a>
+        <p class="sistema__dica">Torne o arquivo executável (<code>chmod +x</code>) e abra.</p>
+      </li>
+    </ul>
+
+    <p class="fecho__nota entra">
+      Por enquanto, o Lastro é só para Windows e Linux.
+      <a class="link-fio" href="https://github.com/isabelasdeveloper/lastro/releases/tag/v1.0.0" rel="noopener">O que mudou na versão 1.0.0</a>
+    </p>
+  </div>
+
+  <footer class="rodape">
+    <div class="rodape__linha">
+      <p class="rodape__frase">
+        O Lastro melhora a cada versão. Achou um problema ou teve uma ideia? Use
+        <strong>Reportar um bug</strong>, dentro do app.
+      </p>
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a class="link-fio" href="https://www.instagram.com/mylastroapp" rel="noopener">Instagram</a>
+        <a class="link-fio" href="https://github.com/isabelasdeveloper/lastro/blob/main/privacidade.md" rel="noopener">Privacidade</a>
+        <a class="link-fio" href="https://github.com/isabelasdeveloper/lastro/blob/main/termos-de-uso.md" rel="noopener">Termos de uso</a>
+      </nav>
+    </div>
+    <div class="rodape__base">
+      <span>© 2026 Lastro</span>
+      <a class="link-fio" href="#topo">Voltar ao topo</a>
+    </div>
+    <svg class="rodape__nome" viewBox="0 0 2410 750" aria-hidden="true"><use href="#escrita" /></svg>
+  </footer>
+</section>
+
+  </body>
+</html>
