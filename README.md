@@ -18,7 +18,7 @@ O Lastro é um organizador financeiro pessoal, gratuito, para Windows e Linux. E
 
 - **Simples de propósito:** sem gráficos, sem inteligência artificial e sem análises complicadas. Só o essencial do mês, fácil de ver.
 - **Tudo no seu computador:** sem conta e sem nuvem. Os dados ficam numa pasta do seu computador e só você tem acesso.
-- **Seus dados protegidos:** antes de cada atualização o app guarda uma cópia sozinho, e você pode salvar a sua quando quiser, pelo menu do perfil.
+- **Seus dados protegidos:** antes de cada atualização o app guarda uma cópia sozinho, e você pode salvar a sua quando quiser, pelo menu de configurações.
 
 ## Como instalar
 
@@ -30,7 +30,7 @@ Na página da [versão mais recente](https://github.com/isabelasdeveloper/lastro
 | Ubuntu, Debian e derivados | `Lastro-<versão>-Linux.deb` | Dê dois cliques no arquivo ou rode `sudo apt install ./Lastro-<versão>-Linux.deb`. |
 | Outras distribuições Linux | `Lastro-<versão>-Linux.AppImage` | Torne o arquivo executável (`chmod +x`) e abra. |
 
-**Para atualizar**, baixe a versão nova e instale por cima: os seus dados continuam onde estão.
+**Para atualizar:** quando sai uma versão nova, o app avisa, mostra o que mudou e se atualiza com um clique. Até a versão 0.6.0, baixe a versão nova aqui e instale por cima. Nos dois casos, os seus dados continuam onde estão.
 
 ## Problemas e ideias
 

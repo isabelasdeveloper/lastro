@@ -31,7 +31,7 @@ O Lastro é uma ferramenta de organização. Ele **não oferece aconselhamento f
 
 ## 5. Seus dados e cópias de segurança
 
-Como os dados ficam no seu computador, cuidar deles é responsabilidade sua. Recomendamos baixar cópias de segurança com frequência (no menu do perfil, em Backup) e guardá-las fora do computador. O desenvolvedor não tem acesso aos seus dados e não consegue recuperá-los em caso de perda, defeito no computador ou exclusão.
+Como os dados ficam no seu computador, cuidar deles é responsabilidade sua. Recomendamos baixar cópias de segurança com frequência (no menu de configurações, em Backup) e guardá-las fora do computador. O desenvolvedor não tem acesso aos seus dados e não consegue recuperá-los em caso de perda, defeito no computador ou exclusão.
 
 ## 6. Sem garantias
 
